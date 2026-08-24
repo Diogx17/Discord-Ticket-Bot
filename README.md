@@ -1,5 +1,7 @@
 <div align="center">
 
+<h1>Hi, I'm Diogx V. 👋</h1>
+
 <h1>🎫 Discord Ticket Bot</h1>
 
 <p>
@@ -38,6 +40,7 @@
   <li>🔒 Private ticket channels</li>
   <li>🛠️ Simple ticket management</li>
   <li>🗑️ Close tickets</li>
+  <li>📖 Ticket transcripts</li>
   <li>⚙️ Easy configuration</li>
   <li>🚀 Lightweight and easy to use</li>
 </ul>
@@ -78,14 +81,16 @@
 
 <pre>
 <code>
-git clone https://github.com/your-username/your-repository.git
-cd your-repository
+git clone https://github.com/Diogx17/Discord-Ticket-Bot.git
+cd Discord-Ticket-Bot
 </code>
 </pre>
 
 <h3>2. Install dependencies</h3>
 
-<p>Install all required dependencies using npm:</p>
+<p>
+  Install all required dependencies using npm:
+</p>
 
 <pre>
 <code>
@@ -129,19 +134,22 @@ npm install
 <code>
 DISCORD_TOKEN=your_bot_token
 CLIENT_ID=your_client_id
-GUILD_ID=your_guild_id
 </code>
 </pre>
 
-<p>Replace the following values:</p>
+<p>
+  Replace the following values with your own:
+</p>
 
 <ul>
-  <li><code>DISCORD_TOKEN</code> → Your Discord bot token.</li>
-  <li><code>CLIENT_ID</code> → Your Discord application's Client ID.</li>
-  <li><code>GUILD_ID</code> → Your Discord server ID.</li>
-</ul>
+  <li>
+    <code>DISCORD_TOKEN</code> → Your Discord bot token.
+  </li>
 
-<h3>5. Protect your environment variables</h3>
+  <li>
+    <code>CLIENT_ID</code> → Your Discord application's Client ID.
+  </li>
+</ul>
 
 <p>
   Make sure your <code>.env</code> file is included in your
@@ -153,21 +161,6 @@ GUILD_ID=your_guild_id
 .env
 node_modules/
 dist/
-</code>
-</pre>
-
-<p>Your project should now look similar to:</p>
-
-<pre>
-<code>
-your-repository/
-├── src/
-├── .env
-├── .env.example
-├── .gitignore
-├── package.json
-├── tsconfig.json
-└── README.md
 </code>
 </pre>
 
@@ -187,6 +180,7 @@ your-repository/
   <li>🔒 Ticket permissions</li>
   <li>💬 Ticket messages</li>
   <li>🗑️ Ticket closing behavior</li>
+  <li>📖 Ticket transcripts</li>
 </ul>
 
 <h3>🎫 Ticket Category</h3>
@@ -214,7 +208,7 @@ your-repository/
 
 <pre>
 <code>
-🛡️ Support Team
+🛡️ Staff Team
 </code>
 </pre>
 
@@ -250,7 +244,9 @@ your-repository/
 
 <h3>Development</h3>
 
-<p>Start the bot in development mode:</p>
+<p>
+  Start the bot in development mode:
+</p>
 
 <pre>
 <code>
@@ -260,7 +256,9 @@ npm run dev
 
 <h3>Production</h3>
 
-<p>Build the project:</p>
+<p>
+  Build the project:
+</p>
 
 <pre>
 <code>
@@ -268,7 +266,9 @@ npm run build
 </code>
 </pre>
 
-<p>Then start the compiled bot:</p>
+<p>
+  Then start the compiled bot:
+</p>
 
 <pre>
 <code>
@@ -308,6 +308,10 @@ npm start
     <tr>
       <td>5️⃣</td>
       <td>The ticket is closed when the issue is resolved.</td>
+    </tr>
+    <tr>
+      <td>6️⃣</td>
+      <td>A transcript is generated when the ticket is closed.</td>
     </tr>
   </tbody>
 </table>
@@ -355,6 +359,37 @@ README.md
       <td><code>/ticket</code></td>
       <td>Manages the ticket system.</td>
     </tr>
+    <tr>
+      <td><code>/ticket add</code></td>
+      <td>Adds a user to the current ticket.</td>
+    </tr>
+    <tr>
+      <td><code>/ticket close</code></td>
+      <td>Closes the current ticket and generates a transcript.</td>
+    </tr>
+    <tr>
+      <td><code>/ticket remove</code></td>
+      <td>Removes a user from the current ticket.</td>
+    </tr>
+    <tr>
+      <td><code>/ticket-category add</code></td>
+      <td>Creates a new ticket category.</td>
+    </tr>
+    <tr>
+      <td><code>/ticket-category list</code></td>
+      <td>Lists the configured ticket categories.</td>
+    </tr>
+    <tr>
+      <td><code>/ticket-category remove</code></td>
+      <td>Removes a ticket category.</td>
+    </tr>
+    <tr>
+      <td><code>/ticket-config log-channel</code></td>
+      <td>
+        Sets the channel where ticket transcripts are sent
+        when tickets are closed.
+      </td>
+    </tr>
   </tbody>
 </table>
 
@@ -362,7 +397,9 @@ README.md
 
 <h2>🔐 Required Permissions</h2>
 
-<p>The bot requires permissions to:</p>
+<p>
+  The bot requires the following permissions:
+</p>
 
 <ul>
   <li>View Channels</li>
@@ -383,7 +420,7 @@ README.md
   <li>✅ Private ticket channels</li>
   <li>✅ Ticket closing</li>
   <li>✅ Basic configuration</li>
-  <li>⬜ Ticket transcripts</li>
+  <li>✅ Ticket transcripts</li>
   <li>⬜ Advanced configuration</li>
   <li>⬜ Multiple ticket categories</li>
   <li>⬜ Custom ticket forms</li>
@@ -399,7 +436,9 @@ README.md
   in the repository.
 </p>
 
-<p>When reporting a bug, please include:</p>
+<p>
+  When reporting a bug, please include:
+</p>
 
 <ul>
   <li>Description of the problem</li>
@@ -413,7 +452,9 @@ README.md
 
 <h2>🤝 Contributing</h2>
 
-<p>Contributions, suggestions and improvements are welcome.</p>
+<p>
+  Contributions, suggestions and improvements are welcome.
+</p>
 
 <ol>
   <li>Fork the repository.</li>
@@ -443,6 +484,8 @@ README.md
 
 <h3>🎫 Simple. Lightweight. Efficient.</h3>
 
-<p>Made with ❤️ and TypeScript.</p>
+<p>
+  Made with ❤️ and TypeScript.
+</p>
 
 </div>
