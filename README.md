@@ -59,12 +59,10 @@
       <td>Node.js</td>
       <td>Runtime environment</td>
     </tr>
-
     <tr>
       <td>Discord.js</td>
       <td>Discord API library</td>
     </tr>
-
     <tr>
       <td>TypeScript</td>
       <td>Programming language</td>
@@ -295,22 +293,18 @@ npm start
       <td>1️⃣</td>
       <td>A user opens the ticket panel.</td>
     </tr>
-
     <tr>
       <td>2️⃣</td>
       <td>The user clicks the ticket button.</td>
     </tr>
-
     <tr>
       <td>3️⃣</td>
       <td>A private ticket channel is created.</td>
     </tr>
-
     <tr>
       <td>4️⃣</td>
       <td>The support team manages the ticket.</td>
     </tr>
-
     <tr>
       <td>5️⃣</td>
       <td>The ticket is closed when the issue is resolved.</td>
@@ -357,7 +351,6 @@ README.md
       <td><code>/ticket-panel</code></td>
       <td>Sends the ticket panel.</td>
     </tr>
-
     <tr>
       <td><code>/ticket</code></td>
       <td>Manages the ticket system.</td>
