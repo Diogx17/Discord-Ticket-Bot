@@ -1,111 +1,455 @@
-# 🎫 Discord Ticket Bot
+<div align="center">
 
-Bot de Discord en TypeScript con un sistema de tickets avanzado:
+<h1>🎫 Discord Ticket Bot</h1>
 
-- Panel con menú desplegable para abrir tickets
-- Categorías/tipos de ticket configurables (cada una con su propio rol de staff y, opcionalmente, su propia categoría de Discord)
-- Transcripciones en HTML al cerrar, enviadas a un canal de logs
-- Slash commands (`/ticket`, `/ticket-category`, `/ticket-panel`, `/ticket-config`)
-- Base de datos SQLite gestionada con Prisma
+<p>
+  A simple and lightweight Discord bot for creating and managing support tickets.
+</p>
 
-## 1. Requisitos
+<br>
 
-- Node.js 18 o superior
-- Una aplicación de Discord creada en https://discord.com/developers/applications con el bot añadido a tu servidor (permisos: `applications.commands`, `bot` con `Manage Channels`, `Manage Roles`, `Send Messages`, `Attach Files`, `Read Message History`)
+<img src="https://img.shields.io/badge/Node.js-20+-green?style=for-the-badge&logo=node.js">
+<img src="https://img.shields.io/badge/Discord.js-v14-blue?style=for-the-badge&logo=discord">
+<img src="https://img.shields.io/badge/TypeScript-blue?style=for-the-badge&logo=typescript">
+<img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge">
 
-## 2. Instalación
+</div>
 
-```bash
+<hr>
+
+<h2>🎫 About</h2>
+
+<p>
+  Discord Ticket Bot is a simple ticket management bot designed to help
+  Discord server staff manage support requests.
+</p>
+
+<p>
+  Users can create private tickets where they can communicate directly
+  with the support team.
+</p>
+
+<hr>
+
+<h2>✨ Features</h2>
+
+<ul>
+  <li>🎫 Create support tickets</li>
+  <li>🔒 Private ticket channels</li>
+  <li>🛠️ Simple ticket management</li>
+  <li>🗑️ Close tickets</li>
+  <li>⚙️ Easy configuration</li>
+  <li>🚀 Lightweight and easy to use</li>
+</ul>
+
+<hr>
+
+<h2>🛠️ Built With</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Technology</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>Node.js</td>
+      <td>Runtime environment</td>
+    </tr>
+
+    <tr>
+      <td>Discord.js</td>
+      <td>Discord API library</td>
+    </tr>
+
+    <tr>
+      <td>TypeScript</td>
+      <td>Programming language</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>📦 Installation</h2>
+
+<h3>1. Clone the repository</h3>
+
+<pre>
+<code>
+git clone https://github.com/your-username/your-repository.git
+cd your-repository
+</code>
+</pre>
+
+<h3>2. Install dependencies</h3>
+
+<p>Install all required dependencies using npm:</p>
+
+<pre>
+<code>
 npm install
-cp .env.example .env
-```
+</code>
+</pre>
 
-Rellena `.env` con:
+<h3>3. Create your Discord Bot</h3>
 
-- `DISCORD_TOKEN`: el token del bot
-- `CLIENT_ID`: el Application ID
-- `GUILD_ID`: (opcional, recomendado en desarrollo) el ID de tu servidor de pruebas para que los comandos se registren al instante
-- `DATABASE_URL`: ya viene con un valor válido por defecto (`file:./dev.db`)
+<p>
+  Go to the
+  <a href="https://discord.com/developers/applications">
+    Discord Developer Portal
+  </a>
+  and create a new application.
+</p>
 
-## 3. Base de datos
+<ol>
+  <li>Create a new application.</li>
+  <li>Go to the <strong>Bot</strong> section.</li>
+  <li>Click <strong>Add Bot</strong>.</li>
+  <li>Copy your bot token.</li>
+  <li>Go to <strong>OAuth2 → URL Generator</strong>.</li>
+  <li>Select the <code>bot</code> scope.</li>
+  <li>Select the <code>applications.commands</code> scope.</li>
+  <li>Select the permissions required by the bot.</li>
+  <li>Use the generated URL to invite the bot to your server.</li>
+</ol>
 
-```bash
-npm run prisma:migrate
-```
+<p>
+  ⚠️ <strong>Never share your bot token or upload it to GitHub.</strong>
+</p>
 
-Esto crea `prisma/dev.db` (SQLite) con las tablas necesarias. Puedes explorar los datos con:
+<h3>4. Create the <code>.env</code> file</h3>
 
-```bash
-npm run prisma:studio
-```
+<p>
+  Create a file named <code>.env</code> in the root directory of the project:
+</p>
 
-## 4. Registrar los comandos slash
+<pre>
+<code>
+DISCORD_TOKEN=your_bot_token
+CLIENT_ID=your_client_id
+GUILD_ID=your_guild_id
+</code>
+</pre>
 
-```bash
-npm run deploy-commands
-```
+<p>Replace the following values:</p>
 
-## 5. Arrancar el bot
+<ul>
+  <li><code>DISCORD_TOKEN</code> → Your Discord bot token.</li>
+  <li><code>CLIENT_ID</code> → Your Discord application's Client ID.</li>
+  <li><code>GUILD_ID</code> → Your Discord server ID.</li>
+</ul>
 
-```bash
-npm run dev      # desarrollo, con recarga automática
-npm run build && npm start   # producción
-```
+<h3>5. Protect your environment variables</h3>
 
-## 6. Configurar el sistema de tickets dentro de Discord
+<p>
+  Make sure your <code>.env</code> file is included in your
+  <code>.gitignore</code> file.
+</p>
 
-1. **Canal de transcripciones** (opcional pero recomendado):
-   ```
-   /ticket-config log-channel canal:#tickets-log
-   ```
+<pre>
+<code>
+.env
+node_modules/
+dist/
+</code>
+</pre>
 
-2. **Crear categorías de ticket** (al menos una):
-   ```
-   /ticket-category add nombre:Soporte rol-staff:@Staff emoji:🛠️ descripcion:"Dudas y ayuda técnica" categoria-discord:#Tickets
-   ```
-   Repite para cada tipo de ticket que necesites (ej: Soporte, Reportes, Compras...).
+<p>Your project should now look similar to:</p>
 
-3. **Publicar el panel** en el canal donde los usuarios abrirán tickets:
-   ```
-   /ticket-panel send canal:#soporte titulo:"Centro de Soporte" descripcion:"Elige una categoría para abrir un ticket"
-   ```
+<pre>
+<code>
+your-repository/
+├── src/
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── tsconfig.json
+└── README.md
+</code>
+</pre>
 
-Cuando un usuario seleccione una categoría en el menú, el bot creará automáticamente un canal privado, con permisos solo para ese usuario, el rol de staff configurado y el bot.
+<hr>
 
-## 7. Comandos disponibles dentro de un ticket
+<h2>⚙️ Configuration</h2>
 
-- `/ticket close [motivo]` — cierra el ticket, genera la transcripción HTML, la envía al canal de logs y borra el canal a los 10 segundos. También se puede cerrar con el botón "🔒 Cerrar Ticket".
-- `/ticket add usuario:@alguien` — añade a alguien más al ticket
-- `/ticket remove usuario:@alguien` — le quita el acceso a alguien
+<p>
+  Configure the ticket system according to your Discord server.
+</p>
 
-## Estructura del proyecto
+<p>You can customize:</p>
 
-```
+<ul>
+  <li>🎫 Ticket category</li>
+  <li>👮 Support roles</li>
+  <li>🔒 Ticket permissions</li>
+  <li>💬 Ticket messages</li>
+  <li>🗑️ Ticket closing behavior</li>
+</ul>
+
+<h3>🎫 Ticket Category</h3>
+
+<p>
+  Create a category in your Discord server where ticket channels
+  will be created.
+</p>
+
+<pre>
+<code>
+📁 SUPPORT
+├── 🎫 ticket-0001
+├── 🎫 ticket-0002
+└── 🎫 ticket-0003
+</code>
+</pre>
+
+<h3>👮 Support Role</h3>
+
+<p>
+  Create a role for your support team and make sure it has permission
+  to view and manage ticket channels.
+</p>
+
+<pre>
+<code>
+🛡️ Support Team
+</code>
+</pre>
+
+<hr>
+
+<h2>🧩 Ticket Panel</h2>
+
+<p>
+  Once the bot is running, use the ticket panel command to send
+  the ticket panel to a channel.
+</p>
+
+<p>
+  Users can then create a ticket by clicking the ticket button.
+</p>
+
+<pre>
+<code>
+╔══════════════════════════════════╗
+║        🎫 SUPPORT TICKETS        ║
+║                                  ║
+║ Need help? Create a ticket and   ║
+║ our support team will assist you.║
+║                                  ║
+║       [ 🎫 Create Ticket ]       ║
+╚══════════════════════════════════╝
+</code>
+</pre>
+
+<hr>
+
+<h2>▶️ Starting the Bot</h2>
+
+<h3>Development</h3>
+
+<p>Start the bot in development mode:</p>
+
+<pre>
+<code>
+npm run dev
+</code>
+</pre>
+
+<h3>Production</h3>
+
+<p>Build the project:</p>
+
+<pre>
+<code>
+npm run build
+</code>
+</pre>
+
+<p>Then start the compiled bot:</p>
+
+<pre>
+<code>
+npm start
+</code>
+</pre>
+
+<hr>
+
+<h2>🎮 How It Works</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Step</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>1️⃣</td>
+      <td>A user opens the ticket panel.</td>
+    </tr>
+
+    <tr>
+      <td>2️⃣</td>
+      <td>The user clicks the ticket button.</td>
+    </tr>
+
+    <tr>
+      <td>3️⃣</td>
+      <td>A private ticket channel is created.</td>
+    </tr>
+
+    <tr>
+      <td>4️⃣</td>
+      <td>The support team manages the ticket.</td>
+    </tr>
+
+    <tr>
+      <td>5️⃣</td>
+      <td>The ticket is closed when the issue is resolved.</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>📁 Project Structure</h2>
+
+<pre>
+<code>
 src/
 ├── commands/
-│   ├── category/ticket-category.ts   # gestión de categorías
-│   ├── config/ticket-config.ts       # configuración del canal de logs
-│   ├── panel/ticket-panel.ts         # publica el panel con el menú
-│   └── ticket/ticket.ts              # close / add / remove
 ├── events/
-│   ├── ready.ts
-│   └── interactionCreate.ts          # enruta slash commands, menú y botón
 ├── handlers/
-│   ├── loadCommands.ts
-│   └── loadEvents.ts
-├── utils/
-│   ├── ticketManager.ts              # lógica central (crear, cerrar, transcripción...)
-│   └── embeds.ts
-├── database/prisma.ts
-├── config.ts
-├── deploy-commands.ts
+├── services/
 └── index.ts
-```
 
-## Ideas para ampliar
+.env
+.env.example
+.gitignore
+package.json
+tsconfig.json
+README.md
+</code>
+</pre>
 
-- Sistema de "claim" (un miembro del staff se auto-asigna el ticket con un botón)
-- Límite de tickets abiertos simultáneamente por usuario
-- Botón de "Reabrir ticket" tras el cierre en lugar de borrar el canal al instante
-- Encuesta de satisfacción tras cerrar el ticket
-- Comando `/ticket-panel edit` para modificar un panel ya publicado sin reenviarlo
+<hr>
+
+<h2>🎮 Commands</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Command</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td><code>/ticket-panel</code></td>
+      <td>Sends the ticket panel.</td>
+    </tr>
+
+    <tr>
+      <td><code>/ticket</code></td>
+      <td>Manages the ticket system.</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>🔐 Required Permissions</h2>
+
+<p>The bot requires permissions to:</p>
+
+<ul>
+  <li>View Channels</li>
+  <li>Send Messages</li>
+  <li>Manage Channels</li>
+  <li>Manage Permissions</li>
+  <li>Read Message History</li>
+  <li>Use Application Commands</li>
+</ul>
+
+<hr>
+
+<h2>🚀 Roadmap</h2>
+
+<ul>
+  <li>✅ Basic ticket system</li>
+  <li>✅ Ticket creation</li>
+  <li>✅ Private ticket channels</li>
+  <li>✅ Ticket closing</li>
+  <li>✅ Basic configuration</li>
+  <li>⬜ Ticket transcripts</li>
+  <li>⬜ Advanced configuration</li>
+  <li>⬜ Multiple ticket categories</li>
+  <li>⬜ Custom ticket forms</li>
+  <li>⬜ Ticket statistics</li>
+</ul>
+
+<hr>
+
+<h2>🐛 Issues</h2>
+
+<p>
+  If you find a bug or have a suggestion, feel free to open an issue
+  in the repository.
+</p>
+
+<p>When reporting a bug, please include:</p>
+
+<ul>
+  <li>Description of the problem</li>
+  <li>Steps to reproduce it</li>
+  <li>Error messages</li>
+  <li>Relevant logs</li>
+  <li>Node.js version</li>
+</ul>
+
+<hr>
+
+<h2>🤝 Contributing</h2>
+
+<p>Contributions, suggestions and improvements are welcome.</p>
+
+<ol>
+  <li>Fork the repository.</li>
+  <li>Create a new branch.</li>
+  <li>Make your changes.</li>
+  <li>Test the bot.</li>
+  <li>Create a Pull Request.</li>
+</ol>
+
+<hr>
+
+<h2>📄 License</h2>
+
+<p>
+  This project is licensed under the
+  <strong>MIT License</strong>.
+</p>
+
+<p>
+  You are free to use, modify and distribute this project
+  according to the terms of the license.
+</p>
+
+<hr>
+
+<div align="center">
+
+<h3>🎫 Simple. Lightweight. Efficient.</h3>
+
+<p>Made with ❤️ and TypeScript.</p>
+
+</div>
