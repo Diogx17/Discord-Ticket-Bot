@@ -1,0 +1,68 @@
+// Esquema de base de datos del sistema de tickets
+// Ejecuta `npm run prisma:migrate` tras editar este archivo
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Configuración general por servidor (guild)
+model GuildConfig {
+  id            String   @id @default(cuid())
+  guildId       String   @unique
+  logChannelId  String? // canal donde se envían las transcripciones al cerrar
+  ticketCounter Int      @default(0) // contador incremental para numerar tickets
+
+  categories TicketCategory[]
+  panels     TicketPanel[]
+  tickets    Ticket[]
+}
+
+// Tipos/categorías de ticket (ej: "Soporte", "Reportes", "Compras")
+model TicketCategory {
+  id              String   @id @default(cuid())
+  guildId         String
+  guildConfig     GuildConfig @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  name            String
+  emoji           String?
+  description     String?
+  staffRoleId     String // rol que tendrá acceso a los tickets de esta categoría
+  parentChannelId String? // categoría de Discord (canal contenedor) donde se crean los canales de ticket
+  createdAt       DateTime @default(now())
+
+  tickets Ticket[]
+
+  @@unique([guildId, name])
+}
+
+// Panel enviado a un canal con el selector de categorías
+model TicketPanel {
+  id          String   @id @default(cuid())
+  guildId     String
+  guildConfig GuildConfig @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  channelId   String
+  messageId   String
+  title       String
+  createdAt   DateTime @default(now())
+}
+
+// Un ticket individual
+model Ticket {
+  id         String   @id @default(cuid())
+  number     Int
+  guildId    String
+  guildConfig GuildConfig @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  channelId  String   @unique
+  userId     String
+  categoryId String
+  category   TicketCategory @relation(fields: [categoryId], references: [id])
+  status     String   @default("OPEN") // OPEN | CLOSED
+  claimedBy  String?
+  createdAt  DateTime @default(now())
+  closedAt   DateTime?
+  closedBy   String?
+}
